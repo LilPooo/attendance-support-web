@@ -1,0 +1,29 @@
+@import "tailwindcss";
+@import "flowbite/src/themes/default";
+
+@plugin "flowbite/plugin";
+@source "../node_modules/flowbite";
+
+
+
+@theme {
+    --color-midnight: #121063;
+    --color-primary: #152259;
+    --color-project-secondary-300: #B9D7F1;
+    --color-divider: #BDBDBD;
+    --color-choosen-item: #509CDB;
+    --color-header-table: #EDF9FD;
+    --color-text-row-table: #A0A0A0;
+    --color-text-search: #8E8D93;
+    --color-background-gray: #B8B8B8;
+    --color-noti-yellow: #FFED9F;
+    --color-noti-purple: #D6DAFF;
+    --color-text-progress: #21AFE1;
+    --color-bg-progress: #EDF9FD;
+    --color-text-not-started: #FF9BA4;
+    --color-bg-not-started: #FFF4FD;
+    --color-completed: #4BD670;
+    --color-bg-completed: #EFFFF1;
+
+
+}

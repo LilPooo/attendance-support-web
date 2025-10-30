@@ -1,0 +1,52 @@
+<div class="p-6 text-gray-800">
+    <h2 class="text-2xl font-semibold mb-4 text-primary">Edit Student</h2>
+
+    @if (student(); as s) {
+    <div class="grid grid-cols-2 gap-4 bg-white p-5 rounded-lg shadow-md">
+        <!-- Name -->
+        <div class="flex flex-col">
+            <label class="text-sm font-medium mb-1">Name</label>
+            <input type="text" [value]="form().name" (input)="onInputChange('name', $event.target.value)"
+                class="border rounded-md px-2 py-1 text-sm focus:ring-2 focus:ring-primary outline-none" />
+        </div>
+
+        <!-- Class -->
+        <div class="flex flex-col">
+            <label class="text-sm font-medium mb-1">Class</label>
+            <input type="text" [value]="form().class" (input)="onInputChange('class', $event.target.value)"
+                class="border rounded-md px-2 py-1 text-sm focus:ring-2 focus:ring-primary outline-none" />
+        </div>
+
+        <!-- Location -->
+        <div class="flex flex-col">
+            <label class="text-sm font-medium mb-1">Location</label>
+            <input type="text" [value]="form().location" (input)="onInputChange('location', $event.target.value)"
+                class="border rounded-md px-2 py-1 text-sm focus:ring-2 focus:ring-primary outline-none" />
+        </div>
+
+        <!-- Contact -->
+        <div class="flex flex-col">
+            <label class="text-sm font-medium mb-1">Contact</label>
+            <input type="text" [value]="form().contact" (input)="onInputChange('contact', $event.target.value)"
+                class="border rounded-md px-2 py-1 text-sm focus:ring-2 focus:ring-primary outline-none" />
+        </div>
+    </div>
+
+    <!-- Actions -->
+    <div class="mt-5 flex justify-end gap-3">
+        <button class="px-4 py-2 text-sm rounded bg-gray-200 hover:bg-gray-300" (click)="onCancel()">
+            Cancel
+        </button>
+
+        <button class="px-4 py-2 text-sm rounded bg-blue-600 text-white hover:bg-blue-700" (click)="onSave()">
+            Save Changes
+        </button>
+    </div>
+    } @else {
+    <p class="text-gray-500 italic">No student found.</p>
+    }
+</div>
+
+@if (showAlert()) {
+<app-custom-alert [message]="alertMessage()" [type]="alertType()"></app-custom-alert>
+}

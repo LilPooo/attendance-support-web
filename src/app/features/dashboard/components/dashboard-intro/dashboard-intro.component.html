@@ -1,0 +1,35 @@
+<div class="grid grid-cols-10 grid-rows-7 gap-4 h-[450px]">
+    <!-- div 1 -->
+    <div class="col-span-5 row-span-4 col-start-1 bg-amber-200 relative rounded-2xl">
+        <div class=" w-full pl-2 pt-0.5">
+            <div>
+                Hey LilPo.
+            </div>
+
+            <p class="max-w-2/3">
+                Welcome back! We're here to support you on your learning journey. Dive into your classes and keep
+                progressing
+                towards your goals
+            </p>
+        </div>
+        <img class="bottom-0 right-0 absolute h-[257px]" src="icons/human-sitting.svg">
+    </div>
+    <div class="col-span-2 row-span-5 col-start-6 bg-gray-400 pt-3">
+        <app-dashboard-pie-chart></app-dashboard-pie-chart>
+    </div>
+    <div class="col-span-3 row-span-5 col-start-8 bg-gray-400">
+        <app-billing></app-billing>
+    </div>
+
+
+    <div class="col-span-2 row-span-3 col-start-1 row-start-5 bg-gray-400 rounded-2xl ">
+        <app-dashboard-statistic [statistics]="statistics()"></app-dashboard-statistic>
+    </div>
+
+    <div class="col-span-3 row-span-3 col-start-3 row-start-5 bg-gray-400">
+        <app-dashboard-notice></app-dashboard-notice>
+    </div>
+    <div class="col-span-5 row-span-2 col-start-6 row-start-6 bg-gray-400 rounded-2xl">
+        <app-dashboard-resources></app-dashboard-resources>
+    </div>
+</div>

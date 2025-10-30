@@ -1,0 +1,22 @@
+<div class="p-8 bg-gray-50 min-h-screen">
+    <div class="flex justify-between items-center mb-6">
+        <h1 class="text-2xl font-semibold">Add New Teacher</h1>
+
+        <div class="space-x-3">
+            <button type="button" (click)="onCancel()"
+                class="px-4 py-2 rounded-lg bg-gray-200 hover:bg-gray-300">Cancel</button>
+            <button type="button" (click)="onReset()"
+                class="px-4 py-2 rounded-lg bg-gray-200 hover:bg-gray-300">Reset</button>
+            <button type="submit" (click)="onSubmit()" [disabled]="form.invalid"
+                class="px-5 py-2 rounded-lg bg-blue-600 text-white hover:bg-blue-700 disabled:opacity-50">Save</button>
+        </div>
+    </div>
+
+    <!-- IMPORTANT: bind child components with typed getters -->
+    <form [formGroup]="form" class="grid grid-cols-2 gap-6">
+        <app-basic-info-form [formGroup]="basicInfo"></app-basic-info-form>
+        <app-account-info-form [formGroup]="account"></app-account-info-form>
+        <app-contact-info-form [formGroup]="contact"></app-contact-info-form>
+        <app-additional-info-form [formGroup]="additional"></app-additional-info-form>
+    </form>
+</div>

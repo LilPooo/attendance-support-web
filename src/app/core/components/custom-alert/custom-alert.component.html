@@ -1,0 +1,25 @@
+@if (visible()) {
+<div class="fixed top-5 right-5 z-50 transition-all duration-300 ease-in-out animate-fade-in" [ngClass]="alertClasses">
+    <div class="border px-4 py-2 rounded-lg shadow-lg flex items-center gap-3">
+
+        <!-- ✅ Icon -->
+        @if (type === 'success') {
+        <img src="icons/success.svg" alt="Success" class="w-8 h-8" />
+        }
+        @if (type === 'error') {
+        <img src="icons/error.svg" alt="Error" class="w-5 h-5" />
+        }
+        @if (type === 'info') {
+        <img src="icons/info.svg" alt="Info" class="w-5 h-5" />
+        }
+
+        <!-- ✅ Message -->
+        <span class="font-medium text-sm flex-1">{{ message }}</span>
+
+        <!-- ✅ Close Button -->
+        <button class="ml-2 text-gray-500 hover:text-gray-700 text-sm font-bold" (click)="close()">
+            ✕
+        </button>
+    </div>
+</div>
+}

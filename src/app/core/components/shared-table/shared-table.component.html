@@ -1,0 +1,58 @@
+<div class="relative overflow-x-auto rounded-lg shadow bg-white">
+    @if (loading()) {
+    <div class="absolute inset-0 bg-white/70 flex items-center justify-center">
+        <div class="animate-spin rounded-full h-6 w-6 border-b-2 border-primary"></div>
+    </div>
+    }
+
+    <table class="w-full text-sm text-gray-700 border-collapse">
+        <thead class="bg-gray-100 text-xs uppercase text-gray-600">
+            <tr>
+                @for (col of columns; track col.key) {
+                <th class="px-3 py-2 text-left font-medium" [class]="col.class ?? ''">
+                    {{ col.label }}
+                </th>
+                }
+
+                @if (actions.length > 0) {
+                <th class="px-3 py-2 text-center font-medium">Actions</th>
+                }
+            </tr>
+        </thead>
+
+        <tbody>
+            @if (data.length === 0) {
+            <tr>
+                <td [attr.colspan]="columns.length + 1" class="text-center py-6 text-gray-400">
+                    No data available
+                </td>
+            </tr>
+            }
+
+            @for (row of data; track row.id || row.rollNum || row.no) {
+            <tr class="border-b hover:bg-gray-50 transition">
+                @for (col of columns; track col.key) {
+                <td class="px-3 py-2">{{ row[col.key] }}</td>
+                }
+
+                @if (actions.length > 0) {
+                <td class="px-3 py-2 flex justify-center gap-3">
+                    @if (actions.includes('view')) {
+                    <img src="icons/view.svg" alt="View" class="w-5 h-5 cursor-pointer hover:scale-110 transition"
+                        (click)="view.emit(row)" />
+                    }
+                    @if (actions.includes('edit')) {
+                    <img src="icons/edit.svg" alt="Edit" class="w-5 h-5 cursor-pointer hover:scale-110 transition"
+                        (click)="edit.emit(row)" />
+                    }
+                    @if (actions.includes('delete')) {
+                    <img src="icons/delete.svg" alt="Delete" class="w-5 h-5 cursor-pointer hover:scale-110 transition"
+                        (click)="delete.emit(row)" />
+                    }
+                </td>
+                }
+            </tr>
+            }
+        </tbody>
+    </table>
+</div>

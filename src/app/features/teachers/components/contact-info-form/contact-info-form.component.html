@@ -1,0 +1,51 @@
+<div class="bg-white rounded-2xl shadow-sm border border-gray-100 p-6 space-y-5">
+    <h2 class="text-lg font-semibold text-gray-800 border-b pb-2">Contact Information</h2>
+
+    <div [formGroup]="formGroup" class="space-y-4">
+        <div class="grid grid-cols-2 gap-5">
+            <div>
+                <label class="block text-sm font-medium text-gray-700 mb-1">Phone</label>
+                <input formControlName="phone" type="text" placeholder="Contact number"
+                    class="w-full rounded-lg border-gray-300 focus:border-blue-500 focus:ring focus:ring-blue-100 text-sm" />
+            </div>
+
+            <div>
+                <label class="block text-sm font-medium text-gray-700 mb-1">Email</label>
+                <input formControlName="email" type="email" placeholder="example@gmail.com"
+                    class="w-full rounded-lg border-gray-300 focus:border-blue-500 focus:ring focus:ring-blue-100 text-sm" />
+            </div>
+        </div>
+
+        <div formGroupName="address" class="grid grid-cols-2 gap-5">
+            <div>
+                <label class="block text-sm font-medium text-gray-700 mb-1">Street</label>
+                <input formControlName="street" type="text" placeholder="Area and street"
+                    class="w-full rounded-lg border-gray-300 focus:border-blue-500 focus:ring focus:ring-blue-100 text-sm" />
+            </div>
+
+            <div>
+                <label class="block text-sm font-medium text-gray-700 mb-1">City</label>
+                <input formControlName="city" type="text"
+                    class="w-full rounded-lg border-gray-300 focus:border-blue-500 focus:ring focus:ring-blue-100 text-sm" />
+            </div>
+
+            <div>
+                <label class="block text-sm font-medium text-gray-700 mb-1">District</label>
+                <input formControlName="district" type="text"
+                    class="w-full rounded-lg border-gray-300 focus:border-blue-500 focus:ring focus:ring-blue-100 text-sm" />
+            </div>
+
+            <div>
+                <label class="block text-sm font-medium text-gray-700 mb-1">Pincode</label>
+                <input formControlName="pincode" type="text"
+                    class="w-full rounded-lg border-gray-300 focus:border-blue-500 focus:ring focus:ring-blue-100 text-sm" />
+            </div>
+
+            <div class="col-span-2">
+                <label class="block text-sm font-medium text-gray-700 mb-1">State</label>
+                <input formControlName="state" type="text"
+                    class="w-full rounded-lg border-gray-300 focus:border-blue-500 focus:ring focus:ring-blue-100 text-sm" />
+            </div>
+        </div>
+    </div>
+</div>

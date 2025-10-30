@@ -1,0 +1,12 @@
+<ul class="grid grid-cols-2 gap-3 justify-items-center mt-4 ">
+    @for (s of statistics; track s.label) {
+    <div class="flex w-[140px] h-[114px] flex-col items-center justify-center rounded-xl shadow-sm 
+        border border-gray-100 bg-white ">
+        <div class="flex flex-row items-center justify-center">
+            <img class="w-8 h-8" src="{{s.icons}}" alt="{{s.label}} icon">
+            <span class="font-bold text-gray-800 pl-2 text-2xl">{{s.number}}</span>
+        </div>
+        <div class="mt-1 text-gray-400 text-sm">{{s.label}}</div>
+    </div>
+    }
+</ul>
